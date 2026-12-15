@@ -421,7 +421,7 @@ test('November runtime notice distinguishes published RC qualification from prod
   assert.deepEqual(notice.reviewedVersions, ['27.3.0-rc.2', '27.3.0-rc.3', '27.3.0-rc.4', '27.3.0-rc.5', '27.3.0-rc.6', '27.3.0-rc.7', '27.3.0']);
   assert.match(notice.affected[0].fixedVersions[0], /27\.3\.0-rc\.3/);
   assert.match(notice.remediation, /Update external Node/);
-  assert.match(review.productVersion, /^27\.3\.0 \(published signed stable release/);
+  assert.match(review.productVersion, /^27\.3\.1 \(published signed stable release/);
   assert.match(notice.affected[0].fixedVersions.at(-1), /^27\.3\.0 \(published signed stable release/);
   const detail = await readFile(path.join(output, 'advisories/VO-SA-2026-005/index.html'), 'utf8');
   for (const text of ['43910712013', '45.3.3', '24.22.3', '8.23.0', '60-pending-reply', 'not a combined product CVSS', 'published signed stable release', 'No destructive native-trigger', '26.13.1']) {
@@ -499,7 +499,7 @@ test('the withdrawn picomatch notice retains history without claiming a package 
   const page = await readFile(path.join(output, 'security-status/index.html'), 'utf8');
   assert.match(page, /1 open or mitigated notice in this archive/);
   assert.match(page, /Withdrawal is not a package patch or a product fix/);
-  assert.match(page, /local and Windows workflow 46006511013 release checks passed/);
+  assert.match(page, /local and Windows workflow 49474848999 release checks passed/);
   assert.match(page, /27\.4\.0-beta\.3.*Windows workflow 48341062775 release checks passed/);
   assert.match(review.productVersion, /published signed stable release/);
   const feed = await readFile(path.join(output, 'advisories.atom'), 'utf8');
@@ -560,7 +560,7 @@ test('RC-7 historical publication evidence survives RC-9 review without rewritin
     }
     assert.ok(advisory.assessment.some((paragraph) => paragraph.includes('44344735750')));
   }
-  assert.match(review.productVersion, /^27\.3\.0 \(published signed stable release/);
+  assert.match(review.productVersion, /^27\.3\.1 \(published signed stable release/);
   assert.match(review.checks.find((check) => check.component === 'PKI').assessment, /stable 27\.2\.5 retains 1\.4\.2 and remains unfixed/);
   const withdrawn = advisories.find((advisory) => advisory.status === 'withdrawn');
   assert.equal(withdrawn.id, 'VO-SA-2026-006');
@@ -595,12 +595,12 @@ test('preserves historical findings and lists Beta 2 as the first OPC UA peer ap
     assert.deepEqual(notice.cves, []);
     assert.deepEqual(notice.reviewedVersions, corrected
       ? ['27.3.0-rc.7', '27.3.0-rc.9', '27.3.0']
-      : ['27.3.0-rc.7', '27.3.0-rc.9', '27.3.0-rc.10', '27.3.0-rc.11', '27.3.0', '27.4.0-beta.1', '27.4.0-beta.2']);
+      : ['27.3.0-rc.7', '27.3.0-rc.9', '27.3.0-rc.10', '27.3.0-rc.11', '27.3.0', '27.3.1', '27.4.0-beta.1', '27.4.0-beta.2']);
     assert.ok(notice.affected.every((entry) => corrected
       ? entry.fixedVersions.length === 2 && entry.fixedVersions[0].startsWith('27.3.0-rc.9') && entry.fixedVersions[1].startsWith('27.3.0 (')
       : entry.fixedVersions.length === 1 && entry.fixedVersions[0] === '27.4.0-beta.2 (published signed prerelease)'));
     assert.equal(notice.published, '2026-11-18T20:21:11Z');
-    assert.equal(notice.updated, corrected ? '2026-11-27T13:38:56Z' : '2026-12-09T15:38:14Z');
+    assert.equal(notice.updated, corrected ? '2026-11-27T13:38:56Z' : '2026-12-15T06:13:19Z');
     assert.ok(feed.includes(id));
     const detail = await readFile(path.join(output, `advisories/${id}/index.html`), 'utf8');
     assert.match(detail, corrected ? /Status: resolved/ : /Status: open/);
@@ -619,7 +619,7 @@ test('preserves historical findings and lists Beta 2 as the first OPC UA peer ap
   assert.match(byId('VO-SA-2026-009').remediation, /not be described as comprehensive server-side per-session revocation/);
   assert.match(page, /1 open or mitigated notice/);
   assert.match(page, /VO-SA-2026-008/);
-  assert.equal(review.reviewedAt, '2026-12-09T16:11:25Z');
-  assert.match(review.productVersion, /^27\.3\.0 \(published signed stable release/);
+  assert.equal(review.reviewedAt, '2026-12-15T06:13:19Z');
+  assert.match(review.productVersion, /^27\.3\.1 \(published signed stable release/);
   assert.ok(byId('VO-SA-2026-008').reviewedVersions.includes('27.3.0-rc.11'));
 });
