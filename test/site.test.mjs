@@ -243,8 +243,8 @@ test('security status separates the dated npm snapshot, open notices and build-t
   assert.match(page, /not a live vulnerability monitor/);
   assert.match(page, /not a comprehensive code audit/);
   assert.match(page, /native libraries/);
-  assert.equal(review.checks.find((check) => check.component === 'Electron binary and build tooling').entries, 12);
-  assert.equal(review.checks.find((check) => check.component === 'Client').entries, 0);
+  assert.equal(review.checks.find((check) => check.component === 'Electron binary and build tooling').entries, 13);
+  assert.equal(review.checks.find((check) => check.component === 'Client').entries, 1);
   assert.equal(review.checks.find((check) => check.component === 'Server').entries, 0);
   assert.match(page, /not 16 product CVEs/);
   assert.match(page, /not that every older installation is updated/);
@@ -500,7 +500,7 @@ test('the withdrawn picomatch notice retains history without claiming a package 
   assert.match(page, /1 open or mitigated notice in this archive/);
   assert.match(page, /Withdrawal is not a package patch or a product fix/);
   assert.match(page, /local and Windows workflow 49474848999 release checks passed/);
-  assert.match(page, /27\.4\.0-beta\.3.*Windows workflow 48341062775 release checks passed/);
+  assert.match(page, /27\.4\.0-beta\.4.*Windows workflow 50264283039 release checks passed/);
   assert.match(review.productVersion, /published signed stable release/);
   const feed = await readFile(path.join(output, 'advisories.atom'), 'utf8');
   assert.match(feed, /VO-SA-2026-006/);
@@ -614,12 +614,12 @@ test('preserves historical findings and lists Beta 2 as the first OPC UA peer ap
   assert.match(byId('VO-SA-2026-008').assessment.join(' '), /not a demonstrated network interception attack/);
   assert.match(byId('VO-SA-2026-009').assessment.join(' '), /not a newly executed end-to-end password-reset exploit test/);
   assert.match(byId('VO-SA-2026-009').impact, /does not preserve roles that have been removed/);
-  assert.match(review.checks.find((check) => check.component === 'Server').assessment, /Beta 3.*zero entries/);
+  assert.match(review.checks.find((check) => check.component === 'Server').assessment, /Beta 4.*zero entries/);
   assert.match(byId('VO-SA-2026-007').assessment[0], /45209207131/);
   assert.match(byId('VO-SA-2026-009').remediation, /not be described as comprehensive server-side per-session revocation/);
   assert.match(page, /1 open or mitigated notice/);
   assert.match(page, /VO-SA-2026-008/);
-  assert.equal(review.reviewedAt, '2026-12-15T06:13:19Z');
+  assert.equal(review.reviewedAt, '2026-12-18T09:33:19Z');
   assert.match(review.productVersion, /^27\.3\.1 \(published signed stable release/);
   assert.ok(byId('VO-SA-2026-008').reviewedVersions.includes('27.3.0-rc.11'));
 });
